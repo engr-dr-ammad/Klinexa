@@ -64,7 +64,30 @@ routing. Safety-critical checks always stay deterministic. Details: [docs/AGENTS
 
 ## Quick start
 
-### Docker (recommended)
+### Run it on GitHub (no installation)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/engr-dr-ammad/klinexa?quickstart=1)
+
+1. Click the button and choose **Create codespace**.
+2. Wait about 2–3 minutes while dependencies install and the web app builds.
+3. Klinexa opens in a new browser tab on port 8000. If it doesn't, open the **Ports** tab and click the globe icon
+   next to *Klinexa*.
+4. Sign in with a demo account (see below).
+
+The app runs on a cloud machine in your GitHub account. Its address is private to you unless you change the
+port visibility. Personal GitHub accounts include free Codespaces hours each month. Stop the codespace when
+you're done (**Codespaces → Stop**).
+
+### Docker image
+
+Every push to `main` publishes an image to the GitHub Container Registry:
+
+```bash
+docker run -p 8080:8000 -e KLINEXA_SECRET_KEY=change-me-to-a-long-random-string ghcr.io/engr-dr-ammad/klinexa:latest
+# open http://localhost:8080
+```
+
+### Docker Compose with PostgreSQL (recommended for production)
 
 ```bash
 cp .env.example .env              # set KLINEXA_SECRET_KEY and KLINEXA_ADMIN_* first

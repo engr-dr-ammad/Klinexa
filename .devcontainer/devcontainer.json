@@ -1,0 +1,23 @@
+{
+  "name": "Klinexa",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "containerEnv": {
+    "TZ": "Europe/Belgrade",
+    "KLINEXA_SEED_DEMO": "true",
+    "KLINEXA_DATABASE_URL": "sqlite:////workspaces/klinexa-data/klinexa.db"
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postStartCommand": "bash .devcontainer/start.sh",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Klinexa", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": { "extensions": ["ms-python.python", "ms-python.vscode-pylance", "dbaeumer.vscode-eslint"] }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "4gb" }
+}
