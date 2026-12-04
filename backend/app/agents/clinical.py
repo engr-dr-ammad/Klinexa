@@ -136,7 +136,7 @@ class ClinicalScribeAgent(Agent):
             enc = get_or_404(ctx.db, Encounter, int(payload["encounter_id"]))
             if enc.status == "signed":
                 raise HTTPException(409, "Encounter is signed")
-            fields = {k: note[k] for k in ("chief_complaint", "subjective", "objective", "assessment", "plan") if note.get(k)}
+            fields: dict[str, Any] = {k: note[k] for k in ("chief_complaint", "subjective", "objective", "assessment", "plan") if note.get(k)}
             if vitals:
                 fields["vitals"] = {**(enc.vitals or {}), **vitals}
             actions.append({"type": "update_encounter", "label": f"Write SOAP note into encounter #{enc.id}",

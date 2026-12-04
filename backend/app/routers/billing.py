@@ -101,8 +101,9 @@ def issue_invoice(inv_id: int, db: Session = Depends(get_db), user: User = Depen
     if not inv.items:
         raise HTTPException(422, "Invoice has no items")
     inv.status = "issued"
-    inv.issued_at = local_now()
-    inv.due_date = inv.due_date or (inv.issued_at + timedelta(days=15)).date()
+    now = local_now()
+    inv.issued_at = now
+    inv.due_date = inv.due_date or (now + timedelta(days=15)).date()
     recalc_invoice(inv, settings.VAT_RATE)
     audit(db, user, "issue", "invoice", inv_id)
     db.commit()
