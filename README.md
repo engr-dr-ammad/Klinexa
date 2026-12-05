@@ -69,7 +69,9 @@ routing. Safety-critical checks always stay deterministic. Details: [docs/AGENTS
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/engr-dr-ammad/klinexa)
 
 Creates the web app and a PostgreSQL database in Render's Frankfurt region from [`render.yaml`](render.yaml),
-with demo data. It costs about $13/month (0.5 CPU web service + smallest Postgres). Use demo data only: read
+with demo data. The Blueprint uses Render's free tier: the app sleeps after 15 minutes without visitors (the
+first page load then takes about a minute) and Render deletes the free database after 30 days. For an always-on
+demo, change both `plan: free` lines to the paid plans noted in the file (about $13/month). Use demo data only: read
 [docs/COMPLIANCE.md](docs/COMPLIANCE.md) before storing real patient data.
 
 ### Run it on GitHub (no installation)

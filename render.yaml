@@ -6,7 +6,7 @@ services:
     name: klinexa
     runtime: docker
     region: frankfurt
-    plan: 0.5c-512mb
+    plan: free  # demo tier: sleeps after 15 min idle; use 0.5c-512mb (~$7/mo) for always-on
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
@@ -31,6 +31,6 @@ databases:
   - name: klinexa-db
     databaseName: klinexa
     user: klinexa
-    plan: 0.1c-256mb
+    plan: free  # expires after 30 days; use 0.1c-256mb (~$6/mo) to keep data
     region: frankfurt
     postgresMajorVersion: "17"
