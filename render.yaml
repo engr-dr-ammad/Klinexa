@@ -1,0 +1,36 @@
+# Render Blueprint: Klinexa demo (web app + PostgreSQL) in Frankfurt.
+# Demo data is seeded on first start. For real patients, set KLINEXA_SEED_DEMO=false and
+# KLINEXA_ADMIN_EMAIL / KLINEXA_ADMIN_PASSWORD, and read docs/COMPLIANCE.md first.
+services:
+  - type: web
+    name: klinexa
+    runtime: docker
+    region: frankfurt
+    plan: 0.5c-512mb
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: KLINEXA_DATABASE_URL
+        fromDatabase:
+          name: klinexa-db
+          property: connectionString
+      - key: KLINEXA_SECRET_KEY
+        generateValue: true
+      - key: KLINEXA_SEED_DEMO
+        value: "true"
+      - key: KLINEXA_LLM_PROVIDER
+        value: offline
+      - key: KLINEXA_CLINIC_NAME
+        value: Klinexa Demo Clinic
+      - key: TZ
+        value: Europe/Belgrade
+
+databases:
+  - name: klinexa-db
+    databaseName: klinexa
+    user: klinexa
+    plan: 0.1c-256mb
+    region: frankfurt
+    postgresMajorVersion: "17"

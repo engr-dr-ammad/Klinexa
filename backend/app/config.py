@@ -4,10 +4,18 @@ import secrets
 import warnings
 
 
+def _normalize_db_url(url: str) -> str:
+    """Hosting providers (Render, Heroku…) hand out postgres:// URLs; SQLAlchemy needs the psycopg 3 driver name."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
 class Settings:
     APP_NAME: str = "Klinexa"
     VERSION: str = "1.0.0"
-    DATABASE_URL: str = os.getenv("KLINEXA_DATABASE_URL", "sqlite:///./klinexa.db")
+    DATABASE_URL: str = _normalize_db_url(os.getenv("KLINEXA_DATABASE_URL", "sqlite:///./klinexa.db"))
     SECRET_KEY: str = os.getenv("KLINEXA_SECRET_KEY", "")
     TOKEN_EXPIRE_MINUTES: int = int(os.getenv("KLINEXA_TOKEN_EXPIRE_MINUTES", "480"))
     CORS_ORIGINS: list[str] = [

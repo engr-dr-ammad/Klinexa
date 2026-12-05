@@ -64,6 +64,14 @@ routing. Safety-critical checks always stay deterministic. Details: [docs/AGENTS
 
 ## Quick start
 
+### Deploy to Render (public demo)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/engr-dr-ammad/klinexa)
+
+Creates the web app and a PostgreSQL database in Render's Frankfurt region from [`render.yaml`](render.yaml),
+with demo data. It costs about $13/month (0.5 CPU web service + smallest Postgres). Use demo data only: read
+[docs/COMPLIANCE.md](docs/COMPLIANCE.md) before storing real patient data.
+
 ### Run it on GitHub (no installation)
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/engr-dr-ammad/klinexa?quickstart=1)

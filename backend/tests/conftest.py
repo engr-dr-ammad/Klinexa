@@ -2,7 +2,8 @@ import os
 import tempfile
 
 _tmp = tempfile.mkdtemp()
-os.environ["KLINEXA_DATABASE_URL"] = f"sqlite:///{_tmp}/test.db"
+# Set KLINEXA_TEST_DATABASE_URL to run the suite against PostgreSQL (use an empty database)
+os.environ["KLINEXA_DATABASE_URL"] = os.environ.get("KLINEXA_TEST_DATABASE_URL", f"sqlite:///{_tmp}/test.db")
 os.environ["KLINEXA_SECRET_KEY"] = "test-secret-key-for-unit-tests-only-0123456789"
 os.environ["KLINEXA_SEED_DEMO"] = "true"
 os.environ["KLINEXA_LLM_PROVIDER"] = "offline"
