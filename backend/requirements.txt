@@ -1,14 +1,14 @@
 # Exact versions, tested together. Upgrade deliberately and run the tests.
-fastapi==0.165.1
-starlette==1.7.0
+fastapi==0.165.2
+starlette==1.10.0
 # opentelemetry-api 1.46.0 breaks fastapi 0.165.1 (get_logger() signature change)
-opentelemetry-api==1.45.3
-uvicorn[standard]==0.54.0
-SQLAlchemy==2.1.9
-pydantic[email]==2.13.5
+opentelemetry-api==1.46.1
+uvicorn[standard]==0.56.0
+SQLAlchemy==2.1.10
+pydantic[email]==2.14.4
 email-validator==2.4.0
 PyJWT==2.15.1
 httpx==0.29.0
 python-multipart==0.0.34
-psycopg[binary]==3.3.9
+psycopg[binary]==3.3.10
 pytest==9.2.0
